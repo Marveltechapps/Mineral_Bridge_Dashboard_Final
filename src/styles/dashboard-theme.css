@@ -1,0 +1,480 @@
+/**
+ * Mineral Bridge dashboard — unified interactive colors (hover / focus / active).
+ * Loaded after index.css so these tokens override per-screen slate/gray hovers in dark mode.
+ */
+
+:root {
+  --interactive-hover: #f1f5f9;
+  --interactive-active: #e2e8f0;
+  --surface: #f8fafc;
+  --surface-elevated: #ffffff;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --card: #0f172a;
+  --card-foreground: #f8fafc;
+  --popover: #0f172a;
+  --popover-foreground: #f8fafc;
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #f1f5f9;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #fecaca;
+  --border: #334155;
+  --input: #1e293b;
+  --input-background: #0f172a;
+  --ring: #475569;
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #059669;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f1f5f9;
+  --sidebar-border: #334155;
+  --sidebar-ring: #475569;
+  --interactive-hover: #1e293b;
+  --interactive-active: #334155;
+  --surface: #020617;
+  --surface-elevated: #0f172a;
+}
+
+/* Shared hover utility — prefer this on new UI */
+@media (hover: hover) {
+  .dashboard-app .hover-interactive:hover {
+    background-color: var(--interactive-hover) !important;
+    color: var(--accent-foreground);
+  }
+}
+
+.dashboard-app .active-interactive:active {
+  background-color: var(--interactive-active) !important;
+}
+
+/* Unify legacy per-screen slate/gray/muted hovers (exclude semantic red/emerald/purple/amber/blue hovers) */
+@media (hover: hover) {
+  .dashboard-app .hover\:bg-slate-50:hover,
+  .dashboard-app .hover\:bg-slate-100:hover,
+  .dashboard-app .hover\:bg-slate-50\/80:hover,
+  .dashboard-app .hover\:bg-muted\/50:hover,
+  .dashboard-app tr.hover\:bg-muted\/50:hover,
+  .dashboard-app .dark\:hover\:bg-slate-700:hover,
+  .dashboard-app .dark\:hover\:bg-slate-800:hover,
+  .dashboard-app .dark\:hover\:bg-slate-800\/50:hover,
+  .dashboard-app .dark\:hover\:bg-slate-900\/30:hover,
+  .dashboard-app .dark\:hover\:bg-slate-900\/50:hover,
+  .dashboard-app .dark\:hover\:bg-input\/50:hover,
+  .dashboard-app .dark\:hover\:bg-accent\/50:hover,
+  .dashboard-app tr.hover\:bg-slate-50:hover,
+  .dashboard-app .group.hover\:bg-slate-50\/80:hover,
+  .dashboard-app .group:hover .group-hover\:bg-slate-50\/80 {
+    background-color: var(--interactive-hover) !important;
+  }
+}
+
+.dark.dashboard-app,
+.dark .dashboard-app {
+  color-scheme: dark;
+}
+
+/* Tabs / list items using bg-slate-100 in light */
+@media (hover: hover) {
+  .dashboard-app .hover\:bg-slate-200:hover,
+  .dashboard-app .hover\:bg-gray-100:hover,
+  .dashboard-app .hover\:bg-slate-300:hover,
+  .dashboard-app .dark\:hover\:bg-slate-600:hover,
+  .dashboard-app .hover\:bg-slate-50\/90:hover,
+  .dashboard-app .dark\:hover\:bg-slate-900\/40:hover,
+  .dashboard-app .dark\:hover\:bg-slate-800\/50:hover,
+  .dashboard-app .hover\:bg-purple-50:hover,
+  .dashboard-app .hover\:bg-purple-50\/50:hover,
+  .dashboard-app .dark\:hover\:bg-purple-950\/30:hover,
+  .dashboard-app .dark\:hover\:bg-purple-950\/20:hover,
+  .dashboard-app .cursor-pointer.hover\:bg-purple-50\/50:hover {
+    background-color: var(--interactive-hover) !important;
+  }
+}
+
+/* Orders, Financial, Partners — cards & panels use theme surfaces in dark mode */
+.dark .dashboard-screen .bg-white {
+  background-color: var(--card) !important;
+}
+
+.dark .dashboard-screen .border-gray-200,
+.dark .dashboard-screen .border-slate-100 {
+  border-color: var(--border) !important;
+}
+
+.dark .dashboard-screen .bg-slate-50 {
+  background-color: var(--muted) !important;
+}
+
+/* Inactive flow tabs (Buy/Sell) on Orders page */
+.dark .dashboard-screen .dashboard-flow-tab-inactive {
+  background-color: var(--muted) !important;
+  color: var(--muted-foreground) !important;
+}
+
+/* Primary actions (Save, Update password, Add admin) — matches Orders / login emerald */
+.dashboard-screen .dashboard-btn-primary {
+  background-color: rgb(5 150 105);
+  color: #fff;
+}
+.dashboard-screen .dashboard-btn-primary:hover:not(:disabled) {
+  background-color: rgb(4 120 87);
+}
+.dashboard-screen .dashboard-btn-primary:disabled {
+  opacity: 0.5;
+}
+
+.dark .dashboard-screen .dashboard-flow-tab-inactive:hover {
+  background-color: var(--interactive-hover) !important;
+  color: var(--accent-foreground) !important;
+}
+
+.dark .dashboard-screen .bg-slate-100.dark\:bg-slate-800,
+.dark .dashboard-screen .bg-slate-100 {
+  background-color: var(--muted) !important;
+}
+
+.dark .dashboard-screen .border-slate-200.dark\:border-slate-700,
+.dark .dashboard-screen .border-slate-200.dark\:border-slate-800 {
+  border-color: var(--border) !important;
+}
+
+/* Partner & Vendor Management — surfaces */
+.dark .dashboard-screen .bg-white.dark\:bg-slate-900,
+.dark .dashboard-screen .bg-white.dark\:bg-slate-900\/80 {
+  background-color: var(--card) !important;
+}
+
+.dark .dashboard-screen .bg-slate-50.dark\:bg-slate-800,
+.dark .dashboard-screen .bg-slate-50\/50.dark\:bg-slate-800\/50,
+.dark .dashboard-screen .bg-slate-50\/50.dark\:bg-slate-800\/30,
+.dark .dashboard-screen .bg-slate-50\/30.dark\:bg-slate-800\/30 {
+  background-color: var(--muted) !important;
+}
+
+.dark .dashboard-screen .bg-slate-50\/50.dark\:bg-slate-950,
+.dark .dashboard-screen .bg-slate-50\/50.dark\:bg-background {
+  background-color: var(--background) !important;
+}
+
+.dark .dashboard-screen .bg-slate-100.dark\:bg-slate-800 {
+  background-color: var(--muted) !important;
+}
+
+/* Partner — 3rd party form shell */
+.dashboard-screen .partner-tp-shell {
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem;
+}
+
+.dashboard-screen .partner-tp-panel {
+  border-radius: 0.875rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--muted);
+}
+
+.dark .dashboard-screen .partner-tp-panel {
+  background: var(--card);
+}
+
+.dashboard-screen .partner-tp-card {
+  border-radius: 0.875rem;
+  background: var(--card);
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.dashboard-screen .partner-tp-internal {
+  border-radius: 0.875rem;
+  border: 2px solid color-mix(in oklab, var(--primary) 35%, var(--border));
+  background: color-mix(in oklab, var(--primary) 8%, var(--card));
+}
+
+.dark .dashboard-screen .partner-tp-internal {
+  background: color-mix(in oklab, var(--primary) 12%, var(--card));
+}
+
+.dashboard-screen .partner-tp-success-banner {
+  border-radius: 0.625rem;
+  border: 1px solid color-mix(in oklab, var(--primary) 40%, transparent);
+  background: color-mix(in oklab, var(--primary) 10%, var(--card));
+  padding: 0.875rem 1.125rem;
+}
+
+.dark .dashboard-screen .partner-tp-success-banner {
+  background: color-mix(in oklab, var(--primary) 15%, var(--card));
+}
+
+@media (hover: hover) {
+  .dashboard-screen .partner-tp-preview:hover {
+    background-color: var(--interactive-hover) !important;
+    border-color: var(--border) !important;
+  }
+
+  .dashboard-screen .partner-tp-panel button:not(.partner-fetch-btn):not(.partner-outline-btn):not(.partner-outline-btn-sm):not(.partner-outline-btn-xs):hover,
+  .dashboard-screen .partner-tp-internal button:not(.partner-fetch-btn):not(.partner-outline-btn):hover,
+  .dashboard-screen .partner-testing-detail button:not(.partner-fetch-btn):not(.partner-outline-btn):not(.partner-outline-btn-sm):hover:not(:disabled) {
+    background-color: var(--interactive-hover) !important;
+    color: var(--accent-foreground) !important;
+  }
+
+  .dashboard-screen .partner-outline-btn:hover:not(:disabled),
+  .dashboard-screen .partner-outline-btn-sm:hover:not(:disabled),
+  .dashboard-screen .partner-outline-btn-xs:hover:not(:disabled) {
+    background-color: var(--interactive-hover) !important;
+    color: var(--accent-foreground) !important;
+  }
+
+  .dashboard-screen .partner-back-btn:hover {
+    background-color: var(--interactive-hover) !important;
+    color: var(--foreground) !important;
+  }
+
+  .dashboard-screen .partner-dev-btn:hover:not(:disabled) {
+    background-color: var(--interactive-hover) !important;
+    color: var(--foreground) !important;
+  }
+
+  .dashboard-screen .partner-dashed-upload:hover {
+    background-color: var(--interactive-hover) !important;
+    border-color: color-mix(in oklab, var(--primary) 40%, var(--border)) !important;
+  }
+}
+
+.dark .dashboard-screen .partner-tp-panel .bg-white,
+.dark .dashboard-screen .partner-tp-internal .bg-white,
+.dark .dashboard-screen .partner-testing-detail .bg-white {
+  background-color: var(--card) !important;
+}
+
+/* Partner — reusable section & buttons (Testing detail, logistics, lists) */
+.dashboard-screen .partner-section-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  padding: 1.25rem;
+}
+
+.dashboard-screen .partner-section-card h3 {
+  color: var(--foreground);
+  font-weight: 600;
+}
+
+.dashboard-screen .partner-testing-detail-body {
+  max-width: 56rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.5rem;
+}
+
+.dashboard-screen .partner-testing-detail-scroll {
+  flex: 1;
+  overflow-y: auto;
+  background: color-mix(in oklab, var(--background) 92%, var(--muted));
+}
+
+.dark .dashboard-screen .partner-testing-detail-scroll {
+  background: var(--background);
+}
+
+.dashboard-screen .partner-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--foreground);
+  padding: 0.375rem 0.875rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  line-height: 1.25;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.dashboard-screen .partner-outline-btn-sm {
+  padding: 0.25rem 0.75rem;
+  font-size: 0.8125rem;
+  gap: 0.25rem;
+}
+
+.dashboard-screen .partner-outline-btn-xs {
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+}
+
+.dashboard-screen .partner-outline-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Brand green #059669 — Fetch Order, Save Internal, Send via App/Email/Both, Logistics Edit */
+.partner-fetch-btn,
+.dashboard-screen .partner-fetch-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  min-height: 2.5rem;
+  padding: 0.5rem 1rem;
+  border: none !important;
+  border-radius: 0.5rem;
+  background-color: #059669 !important;
+  background-image: none !important;
+  color: #ffffff !important;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.partner-fetch-btn-sm,
+.dashboard-screen .partner-fetch-btn-sm {
+  min-height: 2.25rem;
+  padding: 0.375rem 0.875rem;
+  font-size: 0.875rem;
+  border-radius: 0.5rem;
+}
+
+.partner-fetch-btn:disabled,
+.dashboard-screen .partner-fetch-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (hover: hover) {
+  .partner-fetch-btn:hover:not(:disabled),
+  .dashboard-screen .partner-fetch-btn:hover:not(:disabled) {
+    background-color: #047857 !important;
+    color: #ffffff !important;
+  }
+}
+
+/* Logistics: Buy Orders / Sell Orders flow toggle */
+.logistics-flow-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0.375rem 1rem;
+  border: none;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #475569;
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.25rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.dark .logistics-flow-tab {
+  color: #cbd5e1;
+}
+
+.logistics-flow-tab--active {
+  background-color: #059669 !important;
+  color: #ffffff !important;
+}
+
+@media (hover: hover) {
+  .logistics-flow-tab:not(.logistics-flow-tab--active):hover {
+    background-color: #f8fafc;
+    color: #334155;
+  }
+
+  .dark .logistics-flow-tab:not(.logistics-flow-tab--active):hover {
+    background-color: #1e293b;
+    color: #e2e8f0;
+  }
+
+  .logistics-flow-tab--active:hover {
+    background-color: #047857 !important;
+    color: #ffffff !important;
+  }
+}
+
+.dashboard-screen .partner-module-text {
+  font-size: 0.875rem;
+  line-height: 1.25rem;
+}
+
+.dashboard-screen .partner-module-text h2 {
+  font-size: 1.5rem;
+  line-height: 2rem;
+}
+
+.dashboard-screen .partner-module-text h3,
+.dashboard-screen .partner-module-text h4 {
+  font-size: 1rem;
+  line-height: 1.5rem;
+}
+
+.dashboard-screen .partner-module-text [class*="text-[9px]"],
+.dashboard-screen .partner-module-text [class*="text-[10px]"],
+.dashboard-screen .partner-module-text [class*="text-[11px]"],
+.dashboard-screen .partner-module-text [class*="text-[12px]"],
+.dashboard-screen .partner-module-text [class*="text-[13px]"] {
+  font-size: 0.875rem !important;
+  line-height: 1.25rem !important;
+}
+
+.dashboard-screen .partner-active-testing-table .text-xs {
+  font-size: 0.875rem !important;
+}
+
+.dashboard-screen .partner-link-text {
+  background: transparent;
+  border: none;
+  color: var(--primary);
+  padding: 0.25rem 0;
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-decoration: underline;
+}
+
+.dashboard-screen .partner-link-text:hover {
+  opacity: 0.9;
+}
+
+.dashboard-screen .partner-back-btn {
+  background: transparent;
+  border: none;
+  color: var(--muted-foreground);
+  padding: 0.375rem 0.75rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-size: 0.8125rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.dashboard-screen .partner-dev-btn {
+  background: var(--muted);
+  border: 1px solid var(--border);
+  color: var(--muted-foreground);
+  padding: 0.25rem 0.625rem;
+  border-radius: 0.375rem;
+  cursor: pointer;
+  font-size: 0.75rem;
+}
+
+.dashboard-screen .partner-dashed-upload {
+  background: var(--card);
+}

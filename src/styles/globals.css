@@ -1,0 +1,272 @@
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --font-size: 16px;
+  --background: #ffffff;
+  --foreground: #252525;
+  --card: #ffffff;
+  --card-foreground: #252525;
+  --popover: #ffffff;
+  --popover-foreground: #252525;
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f2f5;
+  --secondary-foreground: #030213;
+  --muted: #ececf0;
+  --muted-foreground: #52525b;
+  --accent: #e9ebef;
+  --accent-foreground: #030213;
+  --destructive: #d4183d;
+  --destructive-foreground: #ffffff;
+  --border: rgba(0, 0, 0, 0.1);
+  --input: transparent;
+  --input-background: #f3f3f5;
+  --switch-background: #cbced4;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --ring: #b5b5b5;
+  --chart-1: #e8a853;
+  --chart-2: #5fa8b7;
+  --chart-3: #485878;
+  --chart-4: #e8d86f;
+  --chart-5: #d9c65d;
+  --radius: 0.625rem;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #252525;
+  --sidebar-primary: #030213;
+  --sidebar-primary-foreground: #fafafa;
+  --sidebar-accent: #f7f7f7;
+  --sidebar-accent-foreground: #343434;
+  --sidebar-border: #ebebeb;
+  --sidebar-ring: #b5b5b5;
+  
+  /* Biophilic wellness colors */
+  --bio-green: #4a7c59;
+  --bio-green-light: #e8f4ea;
+  --bio-sage: #8fbc8f;
+  --bio-sage-light: #f0f8f0;
+  --bio-earth: #8b7355;
+  --bio-earth-light: #f5f2ed;
+  --bio-sky: #87ceeb;
+  --bio-sky-light: #f0f9ff;
+  --bio-moss: #9caf88;
+  --bio-moss-light: #f3f6f1;
+  --interactive-hover: #f1f5f9;
+  --interactive-active: #e2e8f0;
+}
+
+.dark {
+  --background: #020617;
+  --foreground: #f8fafc;
+  --card: #0f172a;
+  --card-foreground: #f8fafc;
+  --popover: #0f172a;
+  --popover-foreground: #f8fafc;
+  --primary: #059669;
+  --primary-foreground: #ffffff;
+  --secondary: #1e293b;
+  --secondary-foreground: #f8fafc;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #1e293b;
+  --accent-foreground: #f1f5f9;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #fecaca;
+  --border: #334155;
+  --input: #1e293b;
+  --input-background: #0f172a;
+  --ring: #475569;
+  --interactive-hover: #1e293b;
+  --interactive-active: #334155;
+  --font-weight-medium: 500;
+  --font-weight-normal: 400;
+  --chart-1: #6464d4;
+  --chart-2: #6fc4a3;
+  --chart-3: #d9c65d;
+  --chart-4: #c964d4;
+  --chart-5: #d47264;
+  --sidebar: #0f172a;
+  --sidebar-foreground: #f8fafc;
+  --sidebar-primary: #059669;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #1e293b;
+  --sidebar-accent-foreground: #f1f5f9;
+  --sidebar-border: #334155;
+  --sidebar-ring: #475569;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-input-background: var(--input-background);
+  --color-switch-background: var(--switch-background);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/**
+ * Base typography. This is not applied to elements which have an ancestor with a Tailwind text class.
+ */
+@layer base {
+  :where(:not(:has([class*=" text-"]), :not(:has([class^="text-"])))) {
+    h1 {
+      font-size: var(--text-2xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h2 {
+      font-size: var(--text-xl);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h3 {
+      font-size: var(--text-lg);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    h4 {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    p {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+
+    label {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    button {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-medium);
+      line-height: 1.5;
+    }
+
+    input {
+      font-size: var(--text-base);
+      font-weight: var(--font-weight-normal);
+      line-height: 1.5;
+    }
+  }
+}
+
+html {
+  font-size: var(--font-size);
+}
+
+/* Settings → Admin users → Manage roles — ultra-compact single-screen dialog */
+.admin-manage-roles-dialog {
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+.admin-manage-roles-dialog [data-slot="dialog-close"] {
+  top: 0.35rem;
+  right: 0.35rem;
+  height: 1.75rem;
+  width: 1.75rem;
+}
+
+.admin-manage-roles-scroll {
+  overflow: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.9) rgba(241, 245, 249, 1);
+}
+
+.admin-manage-roles-dialog .admin-manage-roles-table th,
+.admin-manage-roles-dialog .admin-manage-roles-table td {
+  line-height: 1.2;
+}
+
+.admin-manage-roles-dialog .admin-manage-roles-table [data-slot="checkbox"] {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Call History "Add contact log" — compact dialog, scroll body only when needed */
+.call-history-add-contact-dialog {
+  gap: 0 !important;
+  padding: 0 !important;
+}
+
+.call-history-add-contact-dialog [data-slot="dialog-close"] {
+  top: 0.5rem;
+  right: 0.5rem;
+}
+
+.call-history-add-contact-scroll {
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(148, 163, 184, 0.9) rgba(241, 245, 249, 1);
+}
+
+.call-history-add-contact-scroll::-webkit-scrollbar {
+  width: 10px;
+}
+
+.call-history-add-contact-scroll::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 1);
+  border-radius: 9999px;
+}
+
+.call-history-add-contact-scroll::-webkit-scrollbar-thumb {
+  background-color: rgba(148, 163, 184, 0.95);
+  border-radius: 9999px;
+  border: 2px solid rgba(241, 245, 249, 1);
+}
