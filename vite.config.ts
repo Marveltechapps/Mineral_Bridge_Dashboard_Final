@@ -5,7 +5,8 @@
 
   export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '');
-  const apiTarget = env.VITE_API_URL || 'http://localhost:5000';
+  // Proxy target must match VITE_API_URL in .env (single source of truth for backend URL)
+  const apiTarget = (env.VITE_API_URL && String(env.VITE_API_URL).trim()) || 'http://localhost:5000';
   return {
     plugins: [react()],
     resolve: {

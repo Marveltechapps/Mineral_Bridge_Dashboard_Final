@@ -1,6 +1,4 @@
-// Use VITE_API_URL when set. In dev with empty/unset, use same-origin so Vite proxy forwards /api to backend.
-const API_URL = (import.meta.env.VITE_API_URL && String(import.meta.env.VITE_API_URL).trim()) || (import.meta.env.DEV ? "" : "http://localhost:5000");
-const DASHBOARD_SECRET = String(import.meta.env.VITE_DASHBOARD_SECRET ?? "").trim();
+import { DASHBOARD_SECRET, apiUrl } from "./apiConfig";
 
 const TOKEN_KEY = "mineral_dashboard_token";
 
@@ -34,7 +32,7 @@ async function request<T = unknown>(
   path: string,
   body?: unknown,
 ): Promise<T> {
-  const url = `${API_URL.replace(/\/$/, "")}${path}`;
+  const url = apiUrl(path);
   /** If the request carried a session token, 401 means the session is dead. If not (e.g. login), 401 is invalid credentials — do not reload or show "Session expired". */
   const hadToken = !!getToken();
   let res: Response;
@@ -115,7 +113,7 @@ export async function uploadFile(
     subtopic?: string;
   }
 ): Promise<UploadResponse> {
-  const url = `${API_URL.replace(/\/$/, "")}/api/upload`;
+  const url = apiUrl("/api/upload");
   const headers: Record<string, string> = {
     "x-dashboard-key": DASHBOARD_SECRET,
   };
@@ -180,7 +178,7 @@ export async function deleteUploadedFile(
   key: string,
   scope: "user" | "admin" = "admin"
 ): Promise<{ success: boolean }> {
-  const url = `${API_URL.replace(/\/$/, "")}/api/upload`;
+  const url = apiUrl("/api/upload");
   const headers: Record<string, string> = {
     "Content-Type": "application/json",
     "x-dashboard-key": DASHBOARD_SECRET,

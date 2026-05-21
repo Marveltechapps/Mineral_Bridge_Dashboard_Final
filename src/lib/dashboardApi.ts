@@ -1,4 +1,5 @@
 import { api, getToken } from "./api";
+import { apiUrl, DASHBOARD_SECRET } from "./apiConfig";
 
 // ── Response types from the backend ──
 
@@ -854,15 +855,12 @@ export const createTestingOrder = (body: Record<string, unknown>) => api.post<Ap
 export const updateTestingOrder = (id: string, body: Record<string, unknown>) => api.patch<{ success: boolean }>(`/api/dashboard/partners/active-tests/${id}`, body);
 
 export async function uploadTestingReportFile(testId: string, file: File): Promise<{ success: boolean; reportFileName?: string }> {
-  const API_URL = (import.meta.env.VITE_API_URL && String(import.meta.env.VITE_API_URL).trim()) || (import.meta.env.DEV ? "" : "http://localhost:5000");
-  const DASHBOARD_SECRET = String(import.meta.env.VITE_DASHBOARD_SECRET ?? "").trim();
-  const { getToken } = await import("./api");
   const form = new FormData();
   form.append("file", file);
   const headers: Record<string, string> = { "x-dashboard-key": DASHBOARD_SECRET };
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
-  const res = await fetch(`${API_URL.replace(/\/$/, "")}/api/dashboard/partners/active-tests/${encodeURIComponent(testId)}/report`, {
+  const res = await fetch(apiUrl(`/api/dashboard/partners/active-tests/${encodeURIComponent(testId)}/report`), {
     method: "POST",
     headers,
     body: form,
@@ -876,16 +874,13 @@ export async function uploadTestingAdditionalReportFile(
   testId: string,
   file: File,
 ): Promise<{ success: boolean; fileName?: string }> {
-  const API_URL = (import.meta.env.VITE_API_URL && String(import.meta.env.VITE_API_URL).trim()) || (import.meta.env.DEV ? "" : "http://localhost:5000");
-  const DASHBOARD_SECRET = String(import.meta.env.VITE_DASHBOARD_SECRET ?? "").trim();
-  const { getToken } = await import("./api");
   const form = new FormData();
   form.append("file", file);
   const headers: Record<string, string> = { "x-dashboard-key": DASHBOARD_SECRET };
   const token = getToken();
   if (token) headers.Authorization = `Bearer ${token}`;
   const res = await fetch(
-    `${API_URL.replace(/\/$/, "")}/api/dashboard/partners/active-tests/${encodeURIComponent(testId)}/additional-report`,
+    apiUrl(`/api/dashboard/partners/active-tests/${encodeURIComponent(testId)}/additional-report`),
     { method: "POST", headers, body: form },
   );
   const data = await res.json().catch(() => ({}));
